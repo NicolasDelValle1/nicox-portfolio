@@ -29,19 +29,27 @@ a {
   color: inherit;
 }
 
+
+/* NAVBAR */
+
 .navbar {
-  height: 90px;
-  padding: 0 8%;
+  min-height: 90px;
+  padding: 0 6%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 25px;
   position: absolute;
   width: 100%;
   top: 0;
+  left: 0;
   z-index: 10;
+  backdrop-filter: blur(12px);
+  background: rgba(8, 8, 11, 0.55);
 }
 
 .nav-logo {
+  flex-shrink: 0;
   font-family: 'Space Grotesk', sans-serif;
   font-size: 25px;
   font-weight: 700;
@@ -55,15 +63,19 @@ a {
 
 .nav-links {
   display: flex;
-  gap: 38px;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.5vw, 32px);
+  flex: 1;
 }
 
 .nav-links a,
 .nav-availability {
   font-size: 10px;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
   color: #9995a5;
   transition: color 0.3s;
+  white-space: nowrap;
 }
 
 .nav-links a:hover,
@@ -74,16 +86,57 @@ a {
 .nav-availability {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border: 1px solid #383044;
+  color: #c4b5fd;
 }
 
 .status-dot {
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #a78bfa;
   box-shadow: 0 0 12px #a78bfa;
 }
+
+@media (max-width: 900px) {
+  .navbar {
+    padding: 0 4%;
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a,
+  .nav-availability {
+    font-size: 8px;
+  }
+
+  .nav-availability {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    padding: 0 6%;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-availability {
+    font-size: 9px;
+  }
+}
+
 
 .hero {
   position: relative;
@@ -961,50 +1014,5 @@ a {
   .contact-decoration {
     width: 350px;
     height: 350px;
-  }
-}
-
-
-/* GLOBAL NAVIGATION IMPROVEMENTS */
-
-html {
-  scroll-behavior: smooth;
-}
-
-section[id] {
-  scroll-margin-top: 35px;
-}
-
-.navbar {
-  backdrop-filter: blur(12px);
-  background: rgba(8, 8, 11, 0.55);
-}
-
-.nav-links a {
-  position: relative;
-}
-
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  bottom: -7px;
-  left: 0;
-  width: 0;
-  height: 1px;
-  background: #a78bfa;
-  transition: width 0.3s;
-}
-
-.nav-links a:hover::after {
-  width: 100%;
-}
-
-@media (max-width: 900px) {
-  .nav-links {
-    gap: 15px;
-  }
-
-  .nav-links a {
-    font-size: 8px;
   }
 }
